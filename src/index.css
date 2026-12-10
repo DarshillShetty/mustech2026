@@ -1,0 +1,539 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #040712;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #040712;
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* 3D Flip Card Utilities */
+.card-3d-stage {
+  perspective: 1600px;
+}
+
+.card-3d-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-3d-back {
+  transform: rotateY(180deg);
+}
+
+.events-depth-stage {
+  perspective: 1500px;
+}
+
+.event-depth-frame {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.prism-rim-active {
+  box-shadow:
+    0 28px 80px -18px rgba(34, 211, 238, 0.34),
+    -4px 0 22px -6px rgba(244, 63, 94, 0.22),
+    4px 0 22px -6px rgba(56, 189, 248, 0.3),
+    0 0 0 1px rgba(103, 232, 249, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Holographic Diagonal Prism Sheen Sweep */
+@keyframes prismSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.prism-sheen-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.14) 38%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(167, 139, 250, 0.14) 62%,
+    transparent 100%
+  );
+  animation: prismSweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* 3D Perspective Cyber-Grid Floor (inspired by reference backdrop) */
+.cyber-grid-perspective {
+  perspective: 920px;
+}
+
+.cyber-grid-plane {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: rotateX(70deg) scale(1.65);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 45%, transparent 82%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 45%, transparent 82%);
+}
+
+/* Oversized Outline Kinetic Watermark */
+.kinetic-outline-text {
+  -webkit-text-stroke: 1px rgba(125, 211, 252, 0.22);
+  color: rgba(255, 255, 255, 0.03);
+}
+
+/* Luminous Starburst Flare */
+.starburst-flare {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, rgba(34, 211, 238, 0.14) 22%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+}
+
+/* Footer Aurora Mesh Bloom */
+.aurora-footer-glow {
+  background:
+    radial-gradient(ellipse 42% 85% at 38% 100%, rgba(16, 185, 129, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 90% at 54% 100%, rgba(34, 211, 238, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 85% at 70% 100%, rgba(99, 102, 241, 0.28) 0%, transparent 72%);
+}
+
+/* Transparent Cosmic Glass & Metallic Rim Surfaces */
+.cosmic-panel {
+  background: rgba(4, 7, 18, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  box-shadow:
+    0 18px 48px -18px rgba(2, 6, 23, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cosmic-panel-hover {
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cosmic-panel-hover:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow:
+    0 24px 60px -16px rgba(14, 165, 233, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.metallic-text {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   Floral Glass Spine — Events Showcase
+   ========================================================= */
+
+.events-spiral-stage {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.spiral-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+.spiral-row[data-side="left"] .spiral-perspective {
+  perspective-origin: 100% 50%;
+}
+
+.spiral-row[data-side="right"] .spiral-perspective {
+  perspective-origin: 0% 50%;
+}
+
+.spiral-card-slot {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Glass spine running through the middle */
+.floral-spine {
+  position: absolute;
+  top: -2.5rem;
+  bottom: -2.5rem;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floral-spine::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 50%;
+  width: 120px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(34, 211, 238, 0.1) 0%,
+    rgba(139, 92, 246, 0.06) 45%,
+    transparent 72%
+  );
+  filter: blur(10px);
+}
+
+.spine-glass-tube {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.02) 0%,
+    rgba(255, 255, 255, 0.16) 20%,
+    rgba(103, 232, 249, 0.2) 48%,
+    rgba(255, 255, 255, 0.1) 76%,
+    rgba(148, 163, 184, 0.02) 100%
+  );
+  border-left: 1px solid rgba(186, 230, 253, 0.28);
+  border-right: 1px solid rgba(186, 230, 253, 0.22);
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.14),
+    0 0 28px rgba(34, 211, 238, 0.18),
+    0 0 80px rgba(99, 102, 241, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 4%,
+    #000 96%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 4%,
+    #000 96%,
+    transparent 100%
+  );
+}
+
+.spine-core-line {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(103, 232, 249, 0.8) 10%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(167, 139, 250, 0.85) 90%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  animation: spineCoreGlow 5s ease-in-out infinite;
+}
+
+.spine-sheen {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 22%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  filter: blur(2px);
+  animation: spineSheenTravel 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes spineCoreGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spineSheenTravel {
+  0% {
+    top: -18%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  88% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Blossoms */
+.spine-flower-wrap {
+  display: block;
+  line-height: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.28));
+}
+
+.spine-flower-wrap.is-active {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.5));
+}
+
+.spine-flower-sway {
+  display: block;
+  transform-origin: center;
+  animation: spineFlowerSway 7.5s ease-in-out infinite;
+}
+
+.spine-flower {
+  display: block;
+  overflow: visible;
+}
+
+.spine-flower-petals {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinePetalSpin 26s linear infinite;
+}
+
+.spine-flower-petals-inner {
+  animation: spinePetalSpinReverse 18s linear infinite;
+}
+
+.spine-flower-leaves {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes spineFlowerSway {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.04);
+  }
+}
+
+@keyframes spinePetalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinePetalSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Stems that link a card back to the spine */
+.spiral-connector {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 1px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.spiral-connector[data-side="left"] {
+  right: 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(103, 232, 249, 0.04),
+    rgba(103, 232, 249, 0.6)
+  );
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+}
+
+.spiral-connector[data-side="right"] {
+  left: 50%;
+  background: linear-gradient(
+    270deg,
+    rgba(103, 232, 249, 0.04),
+    rgba(103, 232, 249, 0.6)
+  );
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+}
+
+.spiral-connector::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(186, 230, 253, 0.9);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+  transform: translateY(-50%);
+}
+
+.spiral-connector[data-side="left"]::after {
+  left: 0;
+}
+
+.spiral-connector[data-side="right"]::after {
+  right: 0;
+}
+
+/* Interactive blossom node on the spine */
+.spine-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(4, 7, 18, 0.72) 0%,
+    rgba(4, 7, 18, 0.18) 58%,
+    transparent 74%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow:
+    0 0 0 1px rgba(103, 232, 249, 0.08),
+    0 0 24px rgba(34, 211, 238, 0.16);
+}
+
+.spine-node:hover {
+  transform: scale(1.08);
+  border-color: rgba(103, 232, 249, 0.55);
+}
+
+.spine-node.is-active {
+  border-color: rgba(103, 232, 249, 0.6);
+  animation: spineNodePulse 3.4s ease-in-out infinite;
+}
+
+.spine-node:focus-visible {
+  outline: 2px solid rgba(103, 232, 249, 0.9);
+  outline-offset: 3px;
+}
+
+@keyframes spineNodePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(34, 211, 238, 0.3),
+      0 0 26px rgba(34, 211, 238, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(34, 211, 238, 0),
+      0 0 44px rgba(34, 211, 238, 0.55);
+  }
+}
+
+.spine-node-index {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.2rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  background: rgba(4, 7, 18, 0.82);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  color: rgba(224, 242, 254, 0.9);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(4px);
+}
+
+/* Mobile keeps the floral cards without the overlapping spine */
+@media (max-width: 1023px) {
+  .floral-spine {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-3d-inner {
+    transition: none;
+  }
+  .prism-sheen-active::after {
+    animation: none;
+    display: none;
+  }
+  .spine-flower-sway,
+  .spine-flower-petals,
+  .spine-flower-petals-inner,
+  .spine-core-line,
+  .spine-sheen,
+  .spine-node.is-active {
+    animation: none;
+  }
+}

@@ -1,0 +1,59 @@
+# Render Blueprint for MUSTECH 2026
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: Render Dashboard -> New + -> Blueprint -> pick this GitHub repo.
+# Render will read this file, build the Vite client, and run the Express server.
+
+services:
+  - type: web
+    name: mustech2026
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/events
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      # Signs admin sessions. Must stay stable across restarts.
+      - key: SESSION_SECRET
+        generateValue: true
+      # Set this in the Render dashboard (do not commit it).
+      - key: ADMIN_PASSCODE
+        sync: false
+      # Optional: only needed for Gemini features.
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: auto good-luck emails on registration.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM_NAME
+        value: MUSTECH 2026
+      - key: SMTP_FROM_EMAIL
+        sync: false
+
+    # NOTE: The free plan has an ephemeral filesystem, so SQLite data
+    # (registrations) is reset whenever the service restarts or redeploys.
+    # To persist registrations, upgrade to the Starter plan ($7/mo) and
+    # uncomment the disk + DATA_DIR lines below.
+    #
+    # disk:
+    #   name: mustech-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # envVars:
+    #   - key: DATA_DIR
+    #     value: /var/data

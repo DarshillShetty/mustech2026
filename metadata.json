@@ -1,0 +1,6 @@
+{
+  "name": "MUSTECH 2026 — Style Meets Technology",
+  "description": "Official fest website, vertical event showcase, registration system, and Meesee2026 admin dashboard for MUSTECH 2026, hosted by the Department of MCA and Meesee Gang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
