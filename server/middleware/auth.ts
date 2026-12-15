@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 
 export const ADMIN_PANEL_ID = 'Meesee2026';
+export const ADMIN_PANEL_PASSCODE = '002026';
 
 const SESSION_SECRET =
   process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16

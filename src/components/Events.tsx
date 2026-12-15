@@ -86,8 +86,10 @@ export function Events({
 
         ScrollTrigger.create({
           trigger: row,
-          start: 'top 55%',
-          end: 'bottom 45%',
+          // Contiguous full-height scenes hand off cleanly at the viewport
+          // midpoint, so exactly one card is ever marked active.
+          start: 'top 50%',
+          end: 'bottom 50%',
           onEnter: () => {
             if (eventId) setActiveEventId(eventId);
           },
@@ -97,122 +99,7 @@ export function Events({
         });
       });
 
-      if (!prefersReducedMotion) {
-        const mm = gsap.matchMedia();
-
-        /* Desktop — cards swing out of the glass spine and spiral back in. */
-        mm.add('(min-width: 1024px)', () => {
-          rows.forEach((row) => {
-            const slot = row.querySelector<HTMLElement>('.spiral-card-slot');
-            if (!slot) return;
-
-            const direction = row.dataset.side === 'right' ? 1 : -1;
-
-            gsap.set(slot, {
-              transformOrigin: direction === 1 ? 'left center' : 'right center',
-            });
-
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 94%',
-                end: 'bottom 6%',
-                scrub: 0.55,
-                invalidateOnRefresh: true,
-              },
-            });
-
-            tl.fromTo(
-              slot,
-              {
-                y: 150,
-                z: -90,
-                rotateY: -direction * 74,
-                rotateZ: direction * 4,
-                scale: 0.72,
-                opacity: 0.08,
-              },
-              {
-                y: 0,
-                z: 0,
-                rotateY: 0,
-                rotateZ: 0,
-                scale: 1,
-                opacity: 1,
-                duration: 0.42,
-                ease: 'power2.out',
-              }
-            )
-              .to(slot, {
-                y: 0,
-                z: 0,
-                rotateY: 0,
-                rotateZ: 0,
-                scale: 1,
-                opacity: 1,
-                duration: 0.22,
-                ease: 'none',
-              })
-              .to(slot, {
-                y: -128,
-                z: -70,
-                rotateY: direction * 48,
-                rotateZ: -direction * 3,
-                scale: 0.85,
-                opacity: 0.1,
-                duration: 0.36,
-                ease: 'power2.in',
-              });
-          });
-        });
-
-        /* Mobile — a gentle bloom-up instead of the full helix. */
-        mm.add('(max-width: 1023px)', () => {
-          rows.forEach((row) => {
-            const slot = row.querySelector<HTMLElement>('.spiral-card-slot');
-            if (!slot) return;
-
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 96%',
-                end: 'bottom 4%',
-                scrub: 0.5,
-                invalidateOnRefresh: true,
-              },
-            });
-
-            tl.fromTo(
-              slot,
-              { y: 44, scale: 0.95, rotateX: 8, opacity: 0.28 },
-              {
-                y: 0,
-                scale: 1,
-                rotateX: 0,
-                opacity: 1,
-                duration: 0.4,
-                ease: 'power2.out',
-              }
-            )
-              .to(slot, {
-                y: 0,
-                scale: 1,
-                rotateX: 0,
-                opacity: 1,
-                duration: 0.3,
-                ease: 'none',
-              })
-              .to(slot, {
-                y: -26,
-                scale: 0.96,
-                rotateX: -6,
-                opacity: 0.32,
-                duration: 0.3,
-                ease: 'power2.in',
-              });
-          });
-        });
-      }
+      // Card scroll animation intentionally removed.
     }, containerRef);
 
     const observer = new ResizeObserver(() => {
@@ -281,8 +168,7 @@ export function Events({
               />
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Follow the glass bloom-spine: each event blossoms out of the central
-              vine, spirals into focus and winds back down. Flip any card for the
+              Follow the glass bloom-spine down the centre. Flip any card for the
               official rules, or tap a flower to jump straight to its track.
             </p>
           </div>
@@ -336,17 +222,15 @@ export function Events({
           </div>
         ) : events.length === 0 ? (
           <div className="mt-14 cosmic-panel rounded-2xl p-8 text-center text-slate-300">
-            No events are published yet. Organizers can add or configure events in the Meesee2026 Admin Dashboard.
+            No events are published yet. Organizers can add or configure events in the Admin Dashboard.
           </div>
         ) : (
           <div className="events-spiral-stage mt-16 lg:mt-20">
             {/* Continuous glass spine, covered in blossoms, through the middle */}
             <FloralSpine />
 
-            {/* Alternating cards that spiral down around the spine on scroll */}
-            <div className="relative z-10 flex flex-col gap-14 sm:gap-16 lg:gap-24">
+            <div className="relative z-10 flex flex-col gap-10 lg:gap-14">
               {events.map((event, index) => {
-                const side = index % 2 === 0 ? 'left' : 'right';
                 const tone =
                   FLOWER_TONE_CYCLE[index % FLOWER_TONE_CYCLE.length];
                 const isCurrent = event.id === activeEventId;
@@ -355,17 +239,10 @@ export function Events({
                 return (
                   <div
                     key={event.id}
-                    className="spiral-row relative grid grid-cols-1 lg:grid-cols-2 lg:gap-x-24"
-                    data-side={side}
+                    className="spiral-row relative flex items-center justify-center"
                     data-event-id={event.id}
                   >
-                    <div
-                      className={`spiral-perspective min-w-0 ${
-                        side === 'left'
-                          ? 'lg:col-start-1 lg:row-start-1'
-                          : 'lg:col-start-2 lg:row-start-1'
-                      }`}
-                    >
+                    <div className="relative w-full max-w-3xl min-w-0">
                       <div className="spiral-card-slot">
                         <EventCard
                           event={event}
@@ -375,33 +252,26 @@ export function Events({
                           onRegistered={handleRegistered}
                         />
                       </div>
-                    </div>
 
-                    {/* Stem linking the card back to the spine */}
-                    <span
-                      aria-hidden="true"
-                      className="spiral-connector hidden lg:block"
-                      data-side={side}
-                    />
-
-                    {/* Interactive blossom on the spine */}
-                    <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
-                      <button
-                        type="button"
-                        onClick={() => handleJumpToEvent(event.id)}
-                        aria-label={`Jump to Event ${num}: ${event.title}`}
-                        aria-current={isCurrent ? 'step' : undefined}
-                        className={`spine-node pointer-events-auto ${
-                          isCurrent ? 'is-active' : ''
-                        }`}
-                      >
-                        <SpineFlower
-                          size={isCurrent ? 56 : 42}
-                          tone={tone}
-                          active={isCurrent}
-                        />
-                        <span className="spine-node-index">{num}</span>
-                      </button>
+                      {/* Interactive blossom pinned to the spine above the card */}
+                      <div className="spine-node-slot pointer-events-none z-20 hidden lg:block">
+                        <button
+                          type="button"
+                          onClick={() => handleJumpToEvent(event.id)}
+                          aria-label={`Jump to Event ${num}: ${event.title}`}
+                          aria-current={isCurrent ? 'step' : undefined}
+                          className={`spine-node pointer-events-auto ${
+                            isCurrent ? 'is-active' : ''
+                          }`}
+                        >
+                          <SpineFlower
+                            size={isCurrent ? 56 : 42}
+                            tone={tone}
+                            active={isCurrent}
+                          />
+                          <span className="spine-node-index">{num}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

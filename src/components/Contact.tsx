@@ -86,7 +86,7 @@ export function Contact({ settings }: ContactProps) {
                 </a>
               ) : (
                 <p className="text-xs font-mono text-slate-300">
-                  Official department email can be added via the Meesee2026 Admin Dashboard.
+                  Official department email can be added via the Admin Dashboard.
                 </p>
               )}
             </div>

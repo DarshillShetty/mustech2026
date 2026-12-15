@@ -110,7 +110,7 @@ export function Footer({ onNavigateSection, onNavigateAdmin }: FooterProps) {
                     onClick={onNavigateAdmin}
                     className="text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
                   >
-                    Meesee2026 Admin
+                    Admin Dashboard
                   </button>
                 </li>
               </ul>

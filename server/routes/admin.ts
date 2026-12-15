@@ -22,6 +22,7 @@ import {
 } from '../services/mailer';
 import {
   ADMIN_PANEL_ID,
+  ADMIN_PANEL_PASSCODE,
   hashPasscode,
   requireAdmin,
   signAdminToken,
@@ -36,7 +37,7 @@ import {
 const router = Router();
 
 function getEnvPasscode(): string {
-  return (process.env.ADMIN_PASSCODE ?? '').trim();
+  return (process.env.ADMIN_PASSCODE ?? ADMIN_PANEL_PASSCODE).trim();
 }
 
 router.get('/status', (_req, res) => {

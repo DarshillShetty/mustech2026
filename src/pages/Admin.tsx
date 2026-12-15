@@ -49,13 +49,12 @@ interface AdminProps {
 type AdminTab = 'overview' | 'registrations' | 'events' | 'settings';
 
 export function Admin({ onBackHome }: AdminProps) {
+  const ADMIN_ID = 'Meesee2026';
   const [statusLoading, setStatusLoading] = useState(true);
   const [configured, setConfigured] = useState(true);
-  const [adminIdLabel, setAdminIdLabel] = useState('Meesee2026');
   const [token, setToken] = useState<string | null>(null);
 
   // Auth form state
-  const [adminIdInput, setAdminIdInput] = useState('Meesee2026');
   const [passcodeInput, setPasscodeInput] = useState('');
   const [confirmPasscodeInput, setConfirmPasscodeInput] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
@@ -136,8 +135,6 @@ export function Admin({ onBackHome }: AdminProps) {
       .then((res) => {
         if (!mounted) return;
         setConfigured(res.configured);
-        setAdminIdLabel(res.adminId);
-        setAdminIdInput(res.adminId);
       })
       .catch(() => {
         if (!mounted) return;
@@ -293,7 +290,7 @@ export function Admin({ onBackHome }: AdminProps) {
 
     setAuthSubmitting(true);
     try {
-      const res = await bootstrapAdminPasscode(adminIdInput.trim(), passcodeInput);
+      const res = await bootstrapAdminPasscode(ADMIN_ID, passcodeInput);
       setConfigured(true);
       setToken(res.token);
       setPasscodeInput('');
@@ -312,14 +309,14 @@ export function Admin({ onBackHome }: AdminProps) {
     if (authSubmitting) return;
     setAuthError(null);
 
-    if (!adminIdInput.trim() || !passcodeInput) {
-      setAuthError('Enter your admin ID and passcode.');
+    if (!passcodeInput) {
+      setAuthError('Enter the admin passcode.');
       return;
     }
 
     setAuthSubmitting(true);
     try {
-      const res = await loginAdmin(adminIdInput.trim(), passcodeInput);
+      const res = await loginAdmin(ADMIN_ID, passcodeInput);
       setToken(res.token);
       setPasscodeInput('');
     } catch (err) {
@@ -592,11 +589,11 @@ export function Admin({ onBackHome }: AdminProps) {
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-mono text-cyan-300">{adminIdLabel}</p>
+                <p className="text-xs font-mono text-cyan-300">Organizer Access</p>
                 <h1 className="font-display text-xl font-bold text-white">
                   {configured
                     ? 'Organizer Admin Sign In'
-                    : 'Set Up Meesee2026 Admin'}
+                    : 'Set Up Admin Access'}
                 </h1>
               </div>
             </div>
@@ -609,8 +606,7 @@ export function Admin({ onBackHome }: AdminProps) {
             ) : !configured ? (
               <form onSubmit={handleBootstrap} className="mt-5 space-y-4">
                 <p className="text-sm text-slate-300">
-                  No admin passcode is configured yet. Create the organizer passcode for{' '}
-                  <strong className="text-white">{adminIdLabel}</strong> to unlock the dashboard.
+                  No admin passcode is configured yet. Create the organizer passcode to unlock the dashboard.
                 </p>
 
                 {authError && (
@@ -620,25 +616,7 @@ export function Admin({ onBackHome }: AdminProps) {
                   >
                     {authError}
                   </p>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="bootstrap-admin-id"
-                    className="block text-xs font-medium text-slate-200"
-                  >
-                    Admin Panel ID
-                  </label>
-                  <input
-                    id="bootstrap-admin-id"
-                    type="text"
-                    readOnly
-                    value={adminIdInput}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700/80 bg-slate-950/60 px-3.5 py-2.5 font-mono text-sm text-slate-300"
-                  />
-                </div>
-
-                <div>
+                )}<div>
                   <label
                     htmlFor="bootstrap-passcode"
                     className="block text-xs font-medium text-slate-200"
@@ -681,7 +659,7 @@ export function Admin({ onBackHome }: AdminProps) {
                   disabled={authSubmitting}
                   className="w-full rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:brightness-110 transition disabled:opacity-60 cursor-pointer"
                 >
-                  {authSubmitting ? 'Saving Passcode...' : 'Claim Meesee2026 Admin'}
+                  {authSubmitting ? 'Saving Passcode...' : 'Set Admin Passcode'}
                 </button>
               </form>
             ) : (
@@ -693,26 +671,7 @@ export function Admin({ onBackHome }: AdminProps) {
                   >
                     {authError}
                   </p>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="login-admin-id"
-                    className="block text-xs font-medium text-slate-200"
-                  >
-                    Admin Panel ID
-                  </label>
-                  <input
-                    id="login-admin-id"
-                    type="text"
-                    required
-                    value={adminIdInput}
-                    onChange={(e) => setAdminIdInput(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700/80 bg-slate-950/70 px-3.5 py-2.5 font-mono text-sm text-white focus:border-cyan-400 focus:outline-none"
-                  />
-                </div>
-
-                <div>
+                )}<div>
                   <label
                     htmlFor="login-passcode"
                     className="block text-xs font-medium text-slate-200"
@@ -755,7 +714,7 @@ export function Admin({ onBackHome }: AdminProps) {
         <div>
           <div className="flex items-center justify-between lg:block">
             <div>
-              <p className="font-mono text-xs text-cyan-300">Meesee2026</p>
+              <p className="font-mono text-xs text-cyan-300">Organizer Access</p>
               <h1 className="font-display text-lg font-bold text-white">
                 MUSTECH Admin
               </h1>
@@ -829,7 +788,7 @@ export function Admin({ onBackHome }: AdminProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
             <div>
               <p className="text-xs font-mono text-slate-400">
-                Meesee2026 /{' '}
+                Admin /{' '}
                 <span className="capitalize text-cyan-300">{activeTab}</span>
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold text-white">
@@ -906,7 +865,7 @@ export function Admin({ onBackHome }: AdminProps) {
           {dataLoading && events.length === 0 ? (
             <div className="py-16 flex items-center justify-center gap-3 text-slate-300">
               <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
-              <span className="text-sm">Loading Meesee2026 dashboard...</span>
+              <span className="text-sm">Loading admin dashboard...</span>
             </div>
           ) : (
             <>

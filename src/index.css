@@ -175,22 +175,8 @@
   padding-bottom: 1rem;
 }
 
-.spiral-perspective {
-  perspective: 1400px;
-  perspective-origin: 50% 50%;
-}
-
-.spiral-row[data-side="left"] .spiral-perspective {
-  perspective-origin: 100% 50%;
-}
-
-.spiral-row[data-side="right"] .spiral-perspective {
-  perspective-origin: 0% 50%;
-}
-
 .spiral-card-slot {
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
+  position: relative;
 }
 
 /* Glass spine running through the middle */
@@ -385,57 +371,14 @@
   }
 }
 
-/* Stems that link a card back to the spine */
-.spiral-connector {
-  position: absolute;
-  top: 50%;
-  width: 3rem;
-  height: 1px;
-  z-index: 15;
-  pointer-events: none;
-}
-
-.spiral-connector[data-side="left"] {
-  right: 50%;
-  background: linear-gradient(
-    90deg,
-    rgba(103, 232, 249, 0.04),
-    rgba(103, 232, 249, 0.6)
-  );
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
-}
-
-.spiral-connector[data-side="right"] {
-  left: 50%;
-  background: linear-gradient(
-    270deg,
-    rgba(103, 232, 249, 0.04),
-    rgba(103, 232, 249, 0.6)
-  );
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
-}
-
-.spiral-connector::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(186, 230, 253, 0.9);
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
-  transform: translateY(-50%);
-}
-
-.spiral-connector[data-side="left"]::after {
-  left: 0;
-}
-
-.spiral-connector[data-side="right"]::after {
-  right: 0;
-}
-
 /* Interactive blossom node on the spine */
+.spine-node-slot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 0.6rem));
+}
+
 .spine-node {
   position: relative;
   display: grid;
